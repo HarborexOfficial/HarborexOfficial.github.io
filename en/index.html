@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harborex Exchange Official Developer &amp; Security Portal | Public Market API &amp; 1:1 Proof of Reserves</title>
+  <meta name="description" content="Official Developer Documentation and Security Verification Portal for Harborex Exchange (https://harborex.io/en): CoinGecko &amp; CoinMarketCap compatible public market APIs, Unified Trading Account (UTA), 1:1 Proof of Reserves (PoR), and official domain verification." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://harborexofficial.github.io/en/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://harborexofficial.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://harborexofficial.github.io/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://harborexofficial.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Harborex Exchange Official Developer &amp; Security Portal" />
+  <meta property="og:description" content="Public REST/WebSocket Market Data APIs, 100% 1:1 Proof of Reserves, Tiered KYC/AML Governance &amp; Official Domain Verification." />
+  <meta property="og:url" content="https://harborexofficial.github.io/en/" />
+  <meta property="og:image" content="https://harborex.io/og-card-en.png" />
+  <style>
+    :root { color-scheme: dark; --bg: #060b16; --panel: #0d1628; --line: #1e2f4d; --text: #f1f5f9; --muted: #94a3b8; --accent: #2563eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 20px; }
+    .logo { width: 38px; height: 38px; border-radius: 10px; background: #1465ec; display: grid; place-items: center; font-weight: 900; color: #fff; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; font-weight: 600; }
+    nav a:hover { color: #fff; }
+    .hero { margin-top: 32px; padding: 36px; border-radius: 24px; background: linear-gradient(145deg, #0f1d38, #0a1222); border: 1px solid var(--line); }
+    .badge { display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); font-size: 12px; font-weight: 700; }
+    h1 { margin: 16px 0 12px; font-size: 32px; line-height: 1.3; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn { padding: 11px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 26px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .notice { margin-top: 26px; background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.38); border-radius: 18px; padding: 24px; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #050912; border-radius: 8px; }
+    code { padding: 2px 7px; font-size: 13px; color: #93c5fd; }
+    pre { padding: 16px; overflow-x: auto; border: 1px solid var(--line); font-size: 13px; color: #e2e8f0; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://harborex.io/en">
+        <span class="logo">H</span>
+        <span>Harborex Exchange · Developer &amp; Security Portal</span>
+      </a>
+      <nav>
+        <a href="https://harborex.io/en">Exchange</a>
+        <a href="https://harborex.io/en/security">1:1 PoR</a>
+        <a href="https://harborex.io/en/compliance">Compliance</a>
+        <a href="https://harborex.io/en/fees">VIP Fees</a>
+        <a href="https://github.com/HarborexOfficial/harborex-api-docs">GitHub Docs</a>
+        <a href="https://www.youtube.com/@HarborexOfficial">YouTube</a>
+        <a href="/">繁體中文</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge">● 100% 1:1 PROOF OF RESERVES · PUBLIC MARKET DATA API · VERIFIED DOMAIN</span>
+      <h1>Harborex Digital Asset Exchange — Public API &amp; Institutional Trust Portal</h1>
+      <p style="color:var(--muted);margin:0;">
+        Harborex (sole official domain: <a href="https://harborex.io/en" style="color:#60a5fa;font-weight:700;">https://harborex.io</a>) unifies 89+ Spot markets, 102+ USDT Perpetual Futures (up to 125x), Instant Convert, and Simple Earn inside one Unified Trading Account (UTA), backed by segregated air-gapped hardware cold vaults.
+      </p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://harborex.io/en">Launch Harborex Exchange →</a>
+        <a class="btn btn-ghost" href="https://github.com/HarborexOfficial/harborex-api-docs">OpenAPI 3.1 &amp; SDK Examples</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@HarborexOfficial">Official 4K Walkthroughs</a>
+      </div>
+    </section>
+
+    <section class="notice">
+      <h2 style="margin-top:0;color:#fbbf24;font-size:18px;">🛡️ Official Domain Verification &amp; Anti-Impersonation Notice</h2>
+      <p style="margin:8px 0 0;color:#e2e8f0;font-size:14px;">
+        The sole official domain of Harborex Exchange is <code>https://harborex.io</code>. Harborex operates independently and is strictly unaffiliated with similarly spelled domains (such as <code>harbourx.org</code> or <code>harborxtrade.online</code>). All crypto deposits carry 0% platform fees and all withdrawal network fees are disclosed upfront at <a href="https://harborex.io/en/fees" style="color:#93c5fd;">harborex.io/en/fees</a> with zero hidden or off-platform charges.
+      </p>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <h3>100% (1:1+) Proof of Reserves</h3>
+        <p style="color:var(--muted);font-size:14px;">Strict segregation between customer deposits and operational funds with zero unauthorized rehypothecation, air-gapped cold vaults, and Cloudflare mTLS defense.</p>
+        <a href="https://harborex.io/en/security" style="color:#60a5fa;font-size:14px;font-weight:600;">Security Architecture →</a>
+      </article>
+      <article class="card">
+        <h3>Global AML &amp; Tiered KYC</h3>
+        <p style="color:var(--muted);font-size:14px;">Risk-based Customer Due Diligence (Lv.0–Lv.2), continuous 24/7 on-chain sanctions screening, market surveillance, and lawful judicial cooperation.</p>
+        <a href="https://harborex.io/en/compliance" style="color:#60a5fa;font-size:14px;font-weight:600;">Compliance Framework →</a>
+      </article>
+      <article class="card">
+        <h3>Standardized Public Market APIs</h3>
+        <p style="color:var(--muted);font-size:14px;">Unauthenticated CoinGecko and CoinMarketCap compatible REST tickers, L2 orderbook snapshots, OHLCV klines, and WebSocket feeds.</p>
+        <a href="https://github.com/HarborexOfficial/harborex-api-docs" style="color:#60a5fa;font-size:14px;font-weight:600;">View API Reference →</a>
+      </article>
+    </div>
+
+    <section class="card" style="margin-top:26px;">
+      <h2>📘 Quick Public REST Endpoints</h2>
+      <pre>curl -s https://harborex.io/api/public/exchange-info
+curl -s https://harborex.io/api/public/tickers
+curl -s https://harborex.io/api/public/summary
+curl -s "https://harborex.io/api/markets/BTCUSDT/orderbook"</pre>
+    </section>
+
+    <footer>
+      <span>© 2026 Harborex Exchange · Sole Official Domain <a href="https://harborex.io/en" style="color:#93c5fd;">https://harborex.io</a></span>
+      <span><a href="https://www.youtube.com/@HarborexOfficial" style="color:var(--muted);">YouTube @HarborexOfficial</a> · <a href="https://github.com/HarborexOfficial" style="color:var(--muted);">GitHub @HarborexOfficial</a></span>
+    </footer>
+  </div>
+</body>
+</html>

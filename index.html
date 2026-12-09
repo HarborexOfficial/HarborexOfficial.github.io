@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harborex 交易所官方技術文檔與安全核驗中心｜公開行情 API・1:1 資產儲備證明 (PoR)</title>
+  <meta name="description" content="Harborex 交易所（唯一官網 https://harborex.io）官方開發者與安全核驗入口：提供 CoinGecko / CoinMarketCap 標準公開即時行情 API、統一交易帳戶（UTA）架構、100% 1:1 資產儲備證明（PoR）、冷錢包隔離託管與官方唯一網域防詐騙核驗指南。" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://harborexofficial.github.io/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://harborexofficial.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://harborexofficial.github.io/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://harborexofficial.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Harborex 交易所開發者與安全中心" />
+  <meta property="og:title" content="Harborex 交易所官方技術文檔與安全核驗中心｜harborex.io" />
+  <meta property="og:description" content="查閱 Harborex 公開即時行情 API、1:1 足額資產儲備證明（PoR）、分級 KYC/AML 合規治理與唯一官方網域核驗。" />
+  <meta property="og:url" content="https://harborexofficial.github.io/" />
+  <meta property="og:image" content="https://harborex.io/og-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Harborex 交易所官方公開行情 API、1:1 資產儲備證明與唯一網域安全核驗指南",
+    "inLanguage": "zh-Hant",
+    "url": "https://harborexofficial.github.io/",
+    "author": {
+      "@type": "Organization",
+      "name": "Harborex",
+      "alternateName": ["Harborex 交易所", "Harborex Exchange"],
+      "url": "https://harborex.io/",
+      "sameAs": [
+        "https://harborex.io/",
+        "https://www.youtube.com/@HarborexOfficial",
+        "https://github.com/HarborexOfficial"
+      ]
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Harborex 交易所",
+      "url": "https://harborex.io/"
+    }
+  }
+  </script>
+  <style>
+    :root { color-scheme: dark; --bg: #060b16; --panel: #0d1628; --line: #1e2f4d; --text: #f1f5f9; --muted: #94a3b8; --accent: #2563eb; --ok: #10b981; --warn: #f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 20px; }
+    .logo { width: 38px; height: 38px; border-radius: 10px; background: #1465ec; display: grid; place-items: center; font-weight: 900; color: #fff; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; font-weight: 600; }
+    nav a:hover { color: #fff; }
+    .hero { margin-top: 32px; padding: 36px; border-radius: 24px; background: linear-gradient(145deg, #0f1d38, #0a1222); border: 1px solid var(--line); }
+    .badge { display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); font-size: 12px; font-weight: 700; }
+    h1 { margin: 16px 0 12px; font-size: 32px; line-height: 1.3; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn { padding: 11px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14px; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 26px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .card h2, .card h3 { margin-top: 0; font-size: 18px; }
+    .notice { margin-top: 26px; background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.38); border-radius: 18px; padding: 24px; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #050912; border-radius: 8px; }
+    code { padding: 2px 7px; font-size: 13px; color: #93c5fd; }
+    pre { padding: 16px; overflow-x: auto; border: 1px solid var(--line); font-size: 13px; color: #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: 12px; }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://harborex.io">
+        <span class="logo">H</span>
+        <span>Harborex 交易所 · 開發者與安全核驗中心</span>
+      </a>
+      <nav>
+        <a href="https://harborex.io">官方網站</a>
+        <a href="https://harborex.io/security">1:1 儲備證明</a>
+        <a href="https://harborex.io/compliance">合規與防詐</a>
+        <a href="https://harborex.io/fees">公開費率</a>
+        <a href="https://github.com/HarborexOfficial/harborex-api-docs">GitHub API 文檔</a>
+        <a href="https://www.youtube.com/@HarborexOfficial">YouTube 官方頻道</a>
+        <a href="/en/">English</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge">● 100% 1:1 足額資產儲備 (PoR) · 公開行情 API · 官方網域核驗</span>
+      <h1>Harborex 數位資產交易平台 — 公開技術規範與機構級資安透明中心</h1>
+      <p style="color:var(--muted);margin:0;">
+        Harborex（唯一官方網域：<a href="https://harborex.io" style="color:#60a5fa;font-weight:700;">https://harborex.io</a>）採用統一交易帳戶（Unified Trading Account, UTA）架構，整合 89+ 現貨交易對、102+ 最高 125 倍 USDT 永續合約、零滑點閃兌與賺幣理財，並落實離線硬體冷金庫三層物理隔離與分級 KYC/AML 反洗錢風控。
+      </p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://harborex.io">前往 Harborex 唯一官網 →</a>
+        <a class="btn btn-ghost" href="https://github.com/HarborexOfficial/harborex-api-docs">檢視 OpenAPI 3.1 與程式碼範例</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@HarborexOfficial">觀看 4K 官方實機展示影片</a>
+      </div>
+    </section>
+
+    <section class="notice">
+      <h2 style="margin-top:0;color:#fbbf24;font-size:18px;">🛡️ 官方唯一網域正名與防詐騙核驗聲明 (Official Domain Verification)</h2>
+      <ul style="margin:8px 0 0;padding-left:20px;color:#e2e8f0;font-size:14px;">
+        <li><strong>認明唯一官方網域</strong>：Harborex 交易所全球唯一官方網站為 <code>https://harborex.io</code>（英文版：<code>https://harborex.io/en</code>）。Harborex 為獨立營運之數位資產交易平台，<strong>與網路上拼字相近之其他站點（如 <code>harbourx.org</code>、<code>harborxtrade.online</code> 等）或第三方跨境匯款工具均無任何關聯</strong>。</li>
+        <li><strong>透明出入金與零場外費用承諾</strong>：全幣種鏈上充值與跨倉劃轉皆享 <strong>0 平台手續費</strong>；所有提現網路費 100% 公開列示於 <a href="https://harborex.io/fees" style="color:#93c5fd;">官方費率標準頁</a>。官方人員絕不會私訊代客操作，亦絕不會要求另匯所謂「解凍金、保證金或稅金」。</li>
+      </ul>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <h3>1:1 足額資產儲備證明 (PoR)</h3>
+        <p style="color:var(--muted);font-size:14px;">所有客戶託管資產均按 1:1 以上足額儲備，與營運資金嚴格分離、0% 未授權挪用；採用冷、溫、熱錢包三層物理隔離與金融級 ACID 原子複式帳本對帳。</p>
+        <a href="https://harborex.io/security" style="color:#60a5fa;font-size:14px;font-weight:600;">查閱資安與儲備架構 →</a>
+      </article>
+      <article class="card">
+        <h3>全球合規治理與反洗錢 (AML/CFT)</h3>
+        <p style="color:var(--muted);font-size:14px;">嚴格執行 Lv.0–Lv.2 分級實名審查（CDD/EDD）、全天候鏈上制裁清單與黑名單地址攔截、反洗量市場監控，並依法配合司法執法機關調查協作。</p>
+        <a href="https://harborex.io/compliance" style="color:#60a5fa;font-size:14px;font-weight:600;">查閱合規與洗錢防制中心 →</a>
+      </article>
+      <article class="card">
+        <h3>標準化公開即時行情接口</h3>
+        <p style="color:var(--muted);font-size:14px;">原生支援 CoinGecko 與 CoinMarketCap 標準公開 REST 接口與低延遲 WebSocket 推送，無需 API Key 即可即時驗證平台報價與市場深度。</p>
+        <a href="https://harborex.io/api/public/exchange-info" style="color:#60a5fa;font-size:14px;font-weight:600;">測試即時 Exchange Info JSON →</a>
+      </article>
+    </div>
+
+    <section class="card" style="margin-top:26px;">
+      <h2>📡 即時公開行情連線預覽（Live Data from <code>https://harborex.io/api/public/tickers</code>）</h2>
+      <table>
+        <thead>
+          <tr><th>交易對 (Pair)</th><th>最新成交價 (Last)</th><th>買一價 (Bid)</th><th>賣一價 (Ask)</th><th>24h 最高 / 最低</th></tr>
+        </thead>
+        <tbody id="live-tickers">
+          <tr><td colspan="5" style="color:var(--muted);">連線至 https://harborex.io/api/public/tickers 載入即時行情中...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" style="margin-top:26px;">
+      <h2>📘 公開行情 REST API 快速呼叫指南</h2>
+      <pre>curl -s https://harborex.io/api/public/exchange-info
+curl -s https://harborex.io/api/public/tickers
+curl -s https://harborex.io/api/public/summary
+curl -s "https://harborex.io/api/markets/BTCUSDT/klines?interval=15m&amp;limit=24&amp;market=spot"</pre>
+    </section>
+
+    <footer>
+      <span>© 2026 Harborex 交易所 (Harborex Exchange) · 唯一官方網站 <a href="https://harborex.io" style="color:#93c5fd;">https://harborex.io</a></span>
+      <span><a href="https://www.youtube.com/@HarborexOfficial" style="color:var(--muted);">YouTube @HarborexOfficial</a> · <a href="https://github.com/HarborexOfficial" style="color:var(--muted);">GitHub @HarborexOfficial</a></span>
+    </footer>
+  </div>
+  <script>
+    fetch("https://harborex.io/api/public/tickers")
+      .then(r => r.json())
+      .then(rows => {
+        const want = ["BTC_USDT", "ETH_USDT", "SOL_USDT", "BNB_USDT", "HBX_USDT"];
+        const picked = want.map(id => rows.find(x => x.ticker_id === id)).filter(Boolean);
+        const tb = document.getElementById("live-tickers");
+        if (picked.length && tb) {
+          tb.innerHTML = picked.map(t =>
+            `<tr><td><strong>${t.ticker_id.replace("_", " / ")}</strong></td><td>${t.last_price} USDT</td><td style="color:#34d399">${t.bid}</td><td style="color:#f87171">${t.ask}</td><td style="color:#94a3b8">${t.high} / ${t.low}</td></tr>`
+          ).join("");
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
